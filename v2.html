@@ -5,7 +5,7 @@
 <title>Project Shadowpay: Timeline &amp; Status Tracker</title>
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 100 100&#39;&gt;&lt;text y=&#39;.9em&#39; font-size=&#39;90&#39;&gt;%F0%9F%93%88&lt;/text&gt;&lt;/svg&gt;">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;600&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1097,36 +1097,42 @@
      The rules above this block are the original tracker styles,
      kept as they were for the sitemap and content strategy.
   ══════════════════════════════════════════════════════ */
+  /* Brand palette. Cores only, each used for its own job:
+     Note = brand, Ledger = dark surface and headings, Paper = page, Receipt = second panel,
+     Ink = text, Prompt = the one accent (launch), Settle and Paid = complete, Link = information. */
   :root {
-    --t-bg: #f5f5f0; --t-card: #ffffff; --t-line: #d4d4cd; --t-line-soft: #e9e9e3;
-    --t-ink: #0d2e3f; --t-text: #1a1a1a; --t-muted: #66665f; --t-faint: #a3a39c;
-    --t-done: #10b981; --t-done-ink: #047857; --t-done-bg: #e3f6ee;
-    --t-prog-ink: #1d4ed8; --t-prog-bg: #e8f0fe;
-    --t-warn: #f59e0b; --t-warn-ink: #92400e; --t-warn-bg: #fdf0d5;
-    --t-bar: #0d2e3f; --t-key-bg: #fff8ea; --t-today: #ef4444;
+    --t-bg: #FEFCFA; --t-card: #FEFCFA; --t-line: #E2D2C6; --t-line-soft: #F0E6DE;
+    --t-ink: #3F0819; --t-text: #171C22; --t-muted: #565B63; --t-faint: #A0969A;
+    --t-done: #0A6544; --t-done-ink: #004E33; --t-done-bg: #D3F9D3;
+    --t-prog-ink: #1D5599; --t-link: #1D5599;
+    --t-warn: #E65E3A; --t-warn-ink: #620A28; --t-warn-bg: #FFF1E5;
+    --t-bar: #620A28; --t-key-bg: #FFF1E5; --t-tag-bg: #F8DAC4; --t-soft: #EEEBE9; --t-today: #171C22;
+    --t-hero: #3F0819; --t-rowhover: rgba(98, 10, 40, 0.04);
+    --t-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   [data-theme="dark"] {
-    --t-bg: #111111; --t-card: #1a1a1a; --t-line: #2e2e2e; --t-line-soft: #262626;
-    --t-ink: #e8e8e4; --t-text: #dcdcd7; --t-muted: #9a9a94; --t-faint: #5c5c57;
-    --t-done-ink: #34d399; --t-done-bg: #12261f;
-    --t-prog-ink: #7fb0ff; --t-prog-bg: #141f33;
-    --t-warn-ink: #fbbf24; --t-warn-bg: #2a2010;
-    --t-bar: #9cc4d8; --t-key-bg: #1f1a10;
+    --t-bg: #3F0819; --t-card: #3F0819; --t-line: #6E3F4C; --t-line-soft: #57222F;
+    --t-ink: #FEFCFA; --t-text: #EEEBE9; --t-muted: #D4C6C8; --t-faint: #A58891;
+    --t-done: #ABEBAB; --t-done-ink: #ABEBAB; --t-done-bg: #0A6544;
+    --t-prog-ink: #B1EBE8; --t-link: #B1EBE8;
+    --t-warn: #E65E3A; --t-warn-ink: #FFF1E5; --t-warn-bg: #620A28;
+    --t-bar: #F8DAC4; --t-key-bg: #620A28; --t-tag-bg: #3F0819; --t-soft: transparent; --t-today: #FEFCFA;
+    --t-hero: #620A28; --t-rowhover: rgba(254, 252, 250, 0.05);
   }
 
   .t-wrap { max-width: 1200px; margin: 0 auto; }
   .t-wrap a { color: inherit; }
 
   /* ── Header ── */
-  .t-header { padding: 4px 0 28px; }
+  .t-header { background: var(--t-hero); color: #FEFCFA; border-radius: 20px; padding: 26px 34px 38px; margin-bottom: 14px; }
   .t-header-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 36px; }
   .t-header-top .theme-toggle { margin-top: 0; align-self: center; }
-  .t-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-muted); }
+  .t-eyebrow { font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #F8DAC4; }
   .t-head-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px 56px; align-items: end; }
-  .t-title { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.03; font-weight: 600; letter-spacing: -0.03em; color: var(--t-ink); }
-  .t-lede { font-size: 16px; line-height: 1.55; color: var(--t-text); }
-  .t-lede strong { color: var(--t-ink); font-weight: 650; }
-  .t-updated { font-size: 12px; color: var(--t-muted); margin-top: 12px; line-height: 1.5; }
+  .t-title { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.03; font-weight: 600; letter-spacing: -0.03em; color: #FEFCFA; }
+  .t-lede { font-size: 16px; line-height: 1.55; color: #EEEBE9; }
+  .t-lede strong { color: #FEFCFA; font-weight: 650; }
+  .t-updated { font-size: 12px; color: #D4C6C8; margin-top: 12px; line-height: 1.5; }
 
   /* ── At a glance cards ── */
   .t-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; }
@@ -1163,8 +1169,9 @@
   /* ── Pills ── */
   .t-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--t-line); color: var(--t-muted); background: transparent; white-space: nowrap; }
   .t-pill.done { color: var(--t-done-ink); background: var(--t-done-bg); border-color: transparent; }
-  .t-pill.prog { color: var(--t-prog-ink); background: var(--t-prog-bg); border-color: transparent; }
-  .t-pill.warn { color: var(--t-warn-ink); background: var(--t-warn-bg); border-color: transparent; }
+  .t-pill.prog { color: var(--t-prog-ink); border-color: currentColor; }
+  .t-pill.warn { color: var(--t-text); border-color: currentColor; }
+  .t-pill.wait { color: var(--t-bg); background: var(--t-text); border-color: var(--t-text); }
 
   /* ── Schedule chart ── */
   .g-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-end; padding: 14px 18px 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-muted); }
@@ -1173,7 +1180,7 @@
   .g-legend .lg-bar { width: 18px; height: 8px; border-radius: 4px; background: var(--t-bar); }
   .g-legend .lg-done { width: 18px; height: 8px; border-radius: 4px; background: var(--t-done); }
   .g-legend .lg-ms { width: 9px; height: 9px; transform: rotate(45deg); border-radius: 2px; background: var(--t-bar); }
-  .g-legend .lg-in { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 2px; border: 1.5px solid var(--t-warn); }
+  .g-legend .lg-in { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 2px; border: 1.5px solid var(--t-bar); }
   .g-legend .lg-today { width: 2px; height: 12px; background: var(--t-today); }
   .g-head, .g-row { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 16px; padding: 0 18px; }
   .g-head { padding-bottom: 8px; border-bottom: 1.5px solid var(--t-line-soft); }
@@ -1183,8 +1190,7 @@
   .g-tick.is-launch { font-weight: 700; color: var(--t-warn-ink); transform: translateX(-50%); }
   .g-row { align-items: center; min-height: 42px; border-bottom: 1px solid var(--t-line-soft); }
   .g-row:last-child { border-bottom: none; }
-  .g-row[data-anchor]:hover { background: rgba(13, 46, 63, 0.035); }
-  [data-theme="dark"] .g-row[data-anchor]:hover { background: rgba(255, 255, 255, 0.03); }
+  .g-row[data-anchor]:hover { background: var(--t-rowhover); }
   .g-row.is-key { background: var(--t-key-bg); }
   .g-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; min-width: 0; }
   .g-name { font-size: 13.5px; font-weight: 500; color: var(--t-text); line-height: 1.3; }
@@ -1197,9 +1203,10 @@
   .g-bar { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: var(--t-bar); overflow: hidden; min-width: 6px; }
   .g-bar-fill { height: 100%; width: 0; background: var(--t-done); transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
   .g-diamond { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; transform: rotate(45deg); background: var(--t-bar); border-radius: 2px; }
-  .g-row.is-key .g-diamond { background: var(--t-warn); width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+  .g-row.is-key .g-diamond { background: var(--t-bar); width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+  .g-row.is-key[data-checks="p11-3"] .g-diamond { background: var(--t-warn); }
   .g-row.is-done .g-diamond { background: var(--t-done); }
-  .g-diamond.g-sm { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--t-card); border: 1.5px solid var(--t-warn); }
+  .g-diamond.g-sm { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--t-card); border: 1.5px solid var(--t-bar); }
   .g-diamond.g-sm.is-done { background: var(--t-done); border-color: var(--t-done); }
 
   /* ── Client inputs ── */
@@ -1216,9 +1223,9 @@
   .in-unblocks { font-size: 13px; color: var(--t-muted); line-height: 1.45; padding-top: 1px; }
   .in-unblocks b { display: none; font-weight: 600; }
   .in-status { justify-self: end; }
-  .in-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-warn-ink); background: var(--t-warn-bg); border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+  .in-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-warn-ink); background: var(--t-tag-bg); border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
   .in-row.is-flash { animation: tflash 1.4s ease; }
-  @keyframes tflash { 0%, 40% { box-shadow: inset 4px 0 0 var(--t-warn); } 100% { box-shadow: inset 0 0 0 transparent; } }
+  @keyframes tflash { 0%, 40% { box-shadow: inset 4px 0 0 var(--t-bar); } 100% { box-shadow: inset 0 0 0 transparent; } }
 
   /* shared checkbox tuning inside the new sections */
   .t-section .check-item .check-box { margin-top: 2px; }
@@ -1228,8 +1235,8 @@
   .ph { background: var(--t-card); border: 1.5px solid var(--t-line); border-radius: 12px; margin-bottom: 10px; scroll-margin-top: 72px; overflow: hidden; }
   .ph summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 30px minmax(0, 1fr) 150px 176px 16px; column-gap: 16px; align-items: center; padding: 16px 20px 18px; position: relative; }
   .ph summary::-webkit-details-marker { display: none; }
-  .ph summary:focus-visible { outline: 2px solid #6366f1; outline-offset: -2px; }
-  .ph-num { font-size: 12px; font-weight: 700; color: var(--t-faint); font-variant-numeric: tabular-nums; }
+  .ph summary:focus-visible { outline: 2px solid var(--t-link); outline-offset: -2px; }
+  .ph-num { font-size: 12px; font-weight: 700; color: var(--t-muted); font-variant-numeric: tabular-nums; }
   .ph-name { display: block; font-size: 15.5px; font-weight: 650; color: var(--t-ink); line-height: 1.3; }
   .ph-what { display: block; font-size: 13px; color: var(--t-muted); line-height: 1.5; margin-top: 3px; }
   .ph-meta { display: contents; }
@@ -1264,19 +1271,19 @@
   .to-protects { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--t-line); font-size: 12.5px; line-height: 1.5; color: var(--t-muted); }
   .to-protects b { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
   .t-callouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-  .t-callout { background: var(--t-card); border: 1.5px solid var(--t-line); border-left: 4px solid var(--t-warn); border-radius: 10px; padding: 14px 18px; font-size: 13.5px; line-height: 1.6; color: var(--t-text); }
+  .t-callout { background: var(--t-card); border: 1.5px solid var(--t-line); border-left: 4px solid var(--t-bar); border-radius: 10px; padding: 14px 18px; font-size: 13.5px; line-height: 1.6; color: var(--t-text); }
   .t-callout b { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-warn-ink); margin-bottom: 4px; }
 
   /* ── Edit bar (only with #edit in the URL) ── */
-  .t-editbar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; background: #0d2e3f; color: #eaf6fb; font-size: 12.5px; line-height: 1.45; padding: 10px 14px; border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); align-items: center; gap: 10px 12px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+  .t-editbar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; background: #3F0819; color: #EEEBE9; border: 1px solid #6E3F4C; font-size: 12.5px; line-height: 1.45; padding: 10px 14px; border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); align-items: center; gap: 10px 12px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
   body.edit-mode .t-editbar { display: flex; }
   body.edit-mode { padding-bottom: 150px; }
   .t-editbar strong { color: #fff; }
-  .t-editbar .eb-badge { background: #10b981; color: #04241a; font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+  .t-editbar .eb-badge { background: #ABEBAB; color: #004E33; font-family: var(--t-mono); font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
   .t-editbar .eb-text { flex: 1 1 240px; min-width: 0; }
-  .t-editbar button { font-family: inherit; background: #10b981; color: #04241a; border: 1.5px solid #10b981; font-weight: 700; font-size: 12px; padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-  .t-editbar button:hover { background: #34d399; border-color: #34d399; }
-  .t-editbar button.ghost { background: transparent; color: #eaf6fb; border-color: rgba(255, 255, 255, 0.35); }
+  .t-editbar button { font-family: inherit; background: #FFF1E5; color: #620A28; border: 1.5px solid #FFF1E5; font-weight: 700; font-size: 12px; padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .t-editbar button:hover { background: #F8DAC4; border-color: #F8DAC4; }
+  .t-editbar button.ghost { background: transparent; color: #FEFCFA; border-color: rgba(254, 252, 250, 0.4); }
   .t-editbar button.ghost:hover { background: rgba(255, 255, 255, 0.08); }
 
   /* ── Tablet ── */
@@ -1291,7 +1298,8 @@
   /* ── Phone ── */
   @media (max-width: 760px) {
     body { padding: 20px 16px 72px; }
-    .t-header-top { margin-bottom: 24px; }
+    .t-header-top { margin-bottom: 22px; }
+    .t-header { padding: 18px 18px 26px; border-radius: 16px; }
     .t-nav { margin: 0 -16px 28px; padding: 8px 16px; }
     .t-section { margin-bottom: 52px; }
     .t-callouts { grid-template-columns: 1fr; }
@@ -1349,6 +1357,88 @@
     .t-card-big { font-size: 23px; }
     .t-lede { font-size: 15px; }
   }
+
+  /* ══════════════════════════════════════════════════════
+     BRAND LAYER
+     Recolors the sections carried over from the original tracker
+     (sitemap, content strategy, knowledge base) with the same tokens.
+     Status is shown by state, not by category:
+     not started = quiet outline, in progress = Link outline, complete = green.
+  ══════════════════════════════════════════════════════ */
+  body, [data-theme="dark"] body { background: var(--t-bg); color: var(--t-text); }
+  .t-wrap code { font-family: var(--t-mono); font-size: 0.92em; }
+
+  /* Geist Mono for the small detail: labels, dates and counts */
+  .t-eyebrow, .t-card-label, .t-counter, .g-legend, .g-month, .g-tick, .g-dates,
+  .in-head, .in-due, .in-tag, .sc-head, .ph-num, .ph-dates, .ph-count, .ph-needs-label,
+  .to-protects b, .t-callout b, .t-pill, .t-wrap .status-pill, .t-wrap .node-url,
+  .t-wrap .content-section-url, .t-wrap .group-box .group-label { font-family: var(--t-mono); }
+  .t-pill { font-weight: 600; letter-spacing: 0; }
+  .ph-needs-label, .t-callout b { color: var(--t-warn-ink); }
+
+  /* theme toggle: on the page it follows the tokens, inside the header it sits on maroon */
+  .t-wrap .theme-toggle { background: transparent; border-color: rgba(254, 252, 250, 0.35); color: #FEFCFA; }
+  .t-wrap .theme-toggle:hover { border-color: rgba(254, 252, 250, 0.7); }
+  .t-wrap .theme-toggle .toggle-track { background: rgba(254, 252, 250, 0.25); }
+  .t-wrap .theme-toggle .toggle-thumb { background: #FFF1E5; }
+
+  /* checkboxes */
+  .t-wrap .check-item .check-box { background: var(--t-card); border-color: var(--t-faint); }
+  .t-wrap .check-item input.phase-check:checked + .check-box { background: var(--t-done); border-color: var(--t-done); }
+  .t-wrap .check-item .check-box::after { color: var(--t-bg); }
+  .t-wrap .check-item input.phase-check:checked ~ .check-label { color: var(--t-muted); }
+  body.edit-mode .t-wrap .check-item:hover .check-box { border-color: var(--t-done); }
+  .t-wrap .check-item input.phase-check:focus-visible + .check-box { outline: 2px solid var(--t-link); outline-offset: 2px; }
+
+  /* page status pills */
+  .t-wrap .status-pill.not-started { background: transparent; border-color: var(--t-line); color: var(--t-muted); }
+  .t-wrap .status-pill.in-progress { background: transparent; border-color: var(--t-prog-ink); color: var(--t-prog-ink); }
+  .t-wrap .status-pill.completed { background: var(--t-done-bg); border-color: var(--t-done-bg); color: var(--t-done-ink); }
+
+  /* sitemap */
+  .t-wrap .node { background: var(--t-card); border-color: var(--t-line); }
+  .t-wrap .node.home { border-color: var(--t-bar); }
+  .t-wrap .node[data-anchor]:hover { background: var(--t-key-bg); }
+  .t-wrap .node-title { color: var(--t-ink); }
+  .t-wrap .node-title .badge { background: var(--t-bar); color: var(--t-bg); }
+  .t-wrap .node-desc { color: var(--t-muted); }
+  .t-wrap .node-url { color: var(--t-link); }
+  .t-wrap .tag.flagship { background: var(--t-ink); color: var(--t-bg); }
+  .t-wrap .tag.service { background: var(--t-warn-bg); color: var(--t-warn-ink); }
+  .t-wrap .tag.industry, .t-wrap .tag.seo, .t-wrap .tag.support { background: transparent; color: var(--t-muted); box-shadow: inset 0 0 0 1px var(--t-line); }
+  .t-wrap .nav-item { background: #620A28; color: #FEFCFA; border: none; }
+  .t-wrap .nav-item[data-anchor]:hover { background: #871A3C; }
+  .t-wrap .nav-item .nav-desc { color: rgba(254, 252, 250, 0.72); }
+  [data-theme="dark"] .t-wrap .nav-item { background: #FFF1E5; color: #620A28; }
+  [data-theme="dark"] .t-wrap .nav-item[data-anchor]:hover { background: #F8DAC4; }
+  [data-theme="dark"] .t-wrap .nav-item .nav-desc { color: rgba(98, 10, 40, 0.8); }
+  .t-wrap .connector { background: var(--t-line); }
+  .t-wrap .group-box { border-color: var(--t-line); }
+  .t-wrap .group-box .group-label { background: var(--t-bg); color: var(--t-warn-ink); opacity: 1; }
+  .t-wrap hr { border-top-color: var(--t-line); }
+  .t-wrap .note { background: var(--t-key-bg); border-color: var(--t-line); color: var(--t-ink); }
+  .t-wrap .page-count { background: var(--t-key-bg); color: var(--t-ink); }
+
+  /* content strategy and knowledge base */
+  .t-wrap .content-section { background: var(--t-card); border-color: var(--t-line); }
+  .t-wrap .content-section-title { color: var(--t-ink); }
+  .t-wrap .content-section-url { color: var(--t-link); }
+  .t-wrap .content-section p, .t-wrap .content-section ul { color: var(--t-muted); }
+  .t-wrap .content-section strong { color: var(--t-text); }
+  .t-wrap .content-section hr { border-top-color: var(--t-line); }
+  .t-wrap .content-section .seo-box { background: var(--t-key-bg); border-color: var(--t-line); }
+  .t-wrap .content-section .seo-box-title { color: var(--t-warn-ink); }
+  .t-wrap .content-section .seo-box-title::before { background: var(--t-bar); color: var(--t-bg); }
+  .t-wrap .content-section .seo-box p { color: var(--t-muted); }
+  .t-wrap .content-section .content-created-box { background: var(--t-soft); border-color: var(--t-line); }
+  .t-wrap .content-section .content-created-box-title { color: var(--t-text); }
+  .t-wrap .content-section .content-created-box-title::before { background: var(--t-text); color: var(--t-bg); }
+  .t-wrap .content-section .content-created-box p { color: var(--t-muted); }
+  .t-wrap .content-section .content-created-box.done { background: var(--t-done-bg); border-color: var(--t-done); }
+  .t-wrap .content-section .content-created-box.done .content-created-box-title { color: var(--t-done-ink); }
+  .t-wrap .content-section .content-created-box.done .content-created-box-title::before { background: var(--t-done); color: var(--t-bg); }
+  [data-theme="dark"] .t-wrap .content-section .content-created-box.done .content-created-box-title::before { background: #ABEBAB; color: #004E33; }
+  [data-theme="dark"] .t-wrap .content-section .content-created-box.done p { color: #EEEBE9; }
 </style>
 </head>
 <body>
@@ -2663,12 +2753,12 @@
 <!-- ============================================ -->
 <div class="note" style="margin: 0 auto; max-width: 860px;">
   <strong>How This Page Works:</strong><br><br>
-  <strong>1. Schedule:</strong> The chart shows when each piece of work happens. Bars fill green as milestones are completed, and the red line marks today.<br><br>
+  <strong>1. Schedule:</strong> The chart shows when each piece of work happens. Bars fill green as milestones are completed, and the vertical line marks today.<br><br>
   <strong>2. Client inputs:</strong> Everything needed from the client team, with its due date and what it unblocks. An input shows as Received once it is in.<br><br>
   <strong>3. Phases:</strong> Each phase lists its milestones. The overall percentage at the top is the weighted total across all phases, by phase length.<br><br>
   <strong>4. Editing:</strong> Open the live URL with <code>#edit</code> on the end to tick milestones and client inputs, then click <strong>Copy progress</strong> and paste it to Claude to publish. The plain URL stays read-only for the client.<br><br>
   <strong>5. Page status:</strong> To mark a page category done (Design, Dev, SEO, Content, Sanity, Created), tell Claude the page and category. Claude flips the pill ○ → ◐ → ✓.<br><br>
-  <strong>6. Content strategy:</strong> Each page in the content section uses the box hierarchy: plain-text Purpose on top, then the <strong style="color:#059669;">green SEO/AEO box</strong>, then the <strong style="color:#0369a1;">blue Content Created box</strong>. The two boxes are siblings, never nested.<br><br>
+  <strong>6. Content strategy:</strong> Each page in the content section uses the box hierarchy: plain-text Purpose on top, then the <strong>SEO/AEO box</strong>, then the <strong>Content Created box</strong>, which turns green once the content is complete. The two boxes are siblings, never nested.<br><br>
   <strong>7. Progress:</strong> Never remove progress already marked complete. Progress only moves forward unless you say to reset.
 </div>
 
@@ -2922,7 +3012,7 @@
         var p = row.querySelector('.t-pill');
         if (cb.checked) { received++; pill(p, 'done', '✓ Received'); return; }
         if (!nextInput) nextInput = { row: row, due: due, left: left };
-        if (left < 0) pill(p, 'warn', 'Awaiting');
+        if (left < 0) pill(p, 'wait', 'Awaiting');
         else if (left === 0) pill(p, 'warn', 'Due today');
         else if (left <= 7) pill(p, 'warn', 'Due in ' + left + (left === 1 ? ' day' : ' days'));
         else pill(p, '', 'Due in ' + left + ' days');
