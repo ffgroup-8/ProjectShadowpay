@@ -1098,26 +1098,28 @@
      kept as they were for the sitemap and content strategy.
   ══════════════════════════════════════════════════════ */
   /* Brand palette. Cores only, each used for its own job:
-     Note = brand, Ledger = dark surface and headings, Paper = page, Receipt = second panel,
-     Ink = text, Prompt = the one accent (launch), Settle and Paid = complete, Link = information. */
+     Ink = all text, Paper = page, Receipt = second panel, Note = bars and fills (never text),
+     Ledger = the light-mode header band, Prompt = the one accent (launch),
+     Settle and Paid = complete, Link = information.
+     Dark mode is built on Ink shades only: no Note or Ledger anywhere. */
   :root {
     --t-bg: #FEFCFA; --t-card: #FEFCFA; --t-line: #E2D2C6; --t-line-soft: #F0E6DE;
-    --t-ink: #3F0819; --t-text: #171C22; --t-muted: #565B63; --t-faint: #A0969A;
+    --t-ink: #171C22; --t-text: #171C22; --t-muted: #565B63; --t-faint: #A0969A;
     --t-done: #0A6544; --t-done-ink: #004E33; --t-done-bg: #D3F9D3;
     --t-prog-ink: #1D5599; --t-link: #1D5599;
-    --t-warn: #E65E3A; --t-warn-ink: #620A28; --t-warn-bg: #FFF1E5;
+    --t-warn: #E65E3A; --t-warn-ink: #171C22; --t-warn-bg: #FFF1E5;
     --t-bar: #620A28; --t-key-bg: #FFF1E5; --t-tag-bg: #F8DAC4; --t-soft: #EEEBE9; --t-today: #171C22;
-    --t-hero: #3F0819; --t-rowhover: rgba(98, 10, 40, 0.04);
+    --t-hero: #3F0819; --t-rowhover: rgba(23, 28, 34, 0.04);
     --t-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   [data-theme="dark"] {
-    --t-bg: #3F0819; --t-card: #3F0819; --t-line: #6E3F4C; --t-line-soft: #57222F;
-    --t-ink: #FEFCFA; --t-text: #EEEBE9; --t-muted: #D4C6C8; --t-faint: #A58891;
+    --t-bg: #171C22; --t-card: #171C22; --t-line: #30353C; --t-line-soft: #242A31;
+    --t-ink: #FEFCFA; --t-text: #EEEBE9; --t-muted: #B9BDC3; --t-faint: #7E848C;
     --t-done: #ABEBAB; --t-done-ink: #ABEBAB; --t-done-bg: #0A6544;
     --t-prog-ink: #B1EBE8; --t-link: #B1EBE8;
-    --t-warn: #E65E3A; --t-warn-ink: #FFF1E5; --t-warn-bg: #620A28;
-    --t-bar: #F8DAC4; --t-key-bg: #620A28; --t-tag-bg: #3F0819; --t-soft: transparent; --t-today: #FEFCFA;
-    --t-hero: #620A28; --t-rowhover: rgba(254, 252, 250, 0.05);
+    --t-warn: #E65E3A; --t-warn-ink: #FEFCFA; --t-warn-bg: #30353C;
+    --t-bar: #FFF1E5; --t-key-bg: #242A31; --t-tag-bg: #060A10; --t-soft: transparent; --t-today: #FEFCFA;
+    --t-hero: #060A10; --t-rowhover: rgba(254, 252, 250, 0.05);
   }
 
   .t-wrap { max-width: 1200px; margin: 0 auto; }
@@ -1281,8 +1283,8 @@
   .t-editbar strong { color: #fff; }
   .t-editbar .eb-badge { background: #ABEBAB; color: #004E33; font-family: var(--t-mono); font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
   .t-editbar .eb-text { flex: 1 1 240px; min-width: 0; }
-  .t-editbar button { font-family: inherit; background: #FFF1E5; color: #620A28; border: 1.5px solid #FFF1E5; font-weight: 700; font-size: 12px; padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-  .t-editbar button:hover { background: #F8DAC4; border-color: #F8DAC4; }
+  .t-editbar button { font-family: inherit; background: #620A28; color: #FEFCFA; border: 1.5px solid #F8DAC4; font-weight: 700; font-size: 12px; padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .t-editbar button:hover { background: #871A3C; border-color: #F8DAC4; }
   .t-editbar button.ghost { background: transparent; color: #FEFCFA; border-color: rgba(254, 252, 250, 0.4); }
   .t-editbar button.ghost:hover { background: rgba(255, 255, 255, 0.08); }
 
@@ -1409,9 +1411,8 @@
   .t-wrap .nav-item { background: #620A28; color: #FEFCFA; border: none; }
   .t-wrap .nav-item[data-anchor]:hover { background: #871A3C; }
   .t-wrap .nav-item .nav-desc { color: rgba(254, 252, 250, 0.72); }
-  [data-theme="dark"] .t-wrap .nav-item { background: #FFF1E5; color: #620A28; }
-  [data-theme="dark"] .t-wrap .nav-item[data-anchor]:hover { background: #F8DAC4; }
-  [data-theme="dark"] .t-wrap .nav-item .nav-desc { color: rgba(98, 10, 40, 0.8); }
+  [data-theme="dark"] .t-wrap .nav-item { background: #30353C; color: #FEFCFA; }
+  [data-theme="dark"] .t-wrap .nav-item[data-anchor]:hover { background: #3D434B; }
   .t-wrap .connector { background: var(--t-line); }
   .t-wrap .group-box { border-color: var(--t-line); }
   .t-wrap .group-box .group-label { background: var(--t-bg); color: var(--t-warn-ink); opacity: 1; }
@@ -1439,6 +1440,14 @@
   .t-wrap .content-section .content-created-box.done .content-created-box-title::before { background: var(--t-done); color: var(--t-bg); }
   [data-theme="dark"] .t-wrap .content-section .content-created-box.done .content-created-box-title::before { background: #ABEBAB; color: #004E33; }
   [data-theme="dark"] .t-wrap .content-section .content-created-box.done p { color: #EEEBE9; }
+  /* dark mode: Ink shades for the header band and the edit bar */
+  [data-theme="dark"] .t-header { border: 1px solid #30353C; }
+  [data-theme="dark"] .t-eyebrow { color: #B9BDC3; }
+  [data-theme="dark"] .t-updated { color: #B9BDC3; }
+  [data-theme="dark"] .t-editbar { background: #060A10; border-color: #30353C; }
+  [data-theme="dark"] .t-editbar button { background: #30353C; border-color: rgba(254, 252, 250, 0.5); color: #FEFCFA; }
+  [data-theme="dark"] .t-editbar button:hover { background: #3D434B; }
+  [data-theme="dark"] .t-editbar button.ghost { background: transparent; border-color: rgba(254, 252, 250, 0.4); }
 </style>
 </head>
 <body>
